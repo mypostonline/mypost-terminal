@@ -9,7 +9,7 @@
     --blue-color: #3977C4;
     --green-color: #24a529;
     --red-color: #ff0000;
-    --orange-color: #ff5b00;
+    --orange-color: #ff6b00;
 }
 
 html {
@@ -652,6 +652,10 @@ main {
     display: flex;
     align-items: center;
     gap: 0.25rem;
+    background: #ffffffbf;
+    border: 1px solid #ffffff73;
+    border-radius: .25rem;
+    padding: 0 .25rem;
 }
 
 .property-addons .addon .price {

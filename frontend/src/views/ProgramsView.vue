@@ -253,8 +253,12 @@ const selectedProgram = computed(() => programCards.value.find(program => progra
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    font-size: clamp(20px, 0.95rem, 32px);
+    font-size: clamp(18px, 0.95rem, 32px);
     font-weight: 600;
+    background: #ffffffbf;
+    border: 1px solid #ffffff73;
+    border-radius: 0.5rem;
+    padding: 0 0.25rem;
 }
 
 .program-card-price {

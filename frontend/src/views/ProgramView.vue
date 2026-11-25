@@ -121,7 +121,7 @@ onBeforeMount(() => {
                                 </svg>
                                 {{ addon.isIncluded ? 'Включено' : addon.isExcluded ? 'Недоступно' : addon.isComposite ? 'В составе' : getPrice(addon.price) }}
                             </span>
-                            <span class="price">
+                            <span class="duration">
                                 <svg class="__svg program-detail-icon">
                                     <use xlink:href="#clock"></use>
                                 </svg>
@@ -221,6 +221,10 @@ onBeforeMount(() => {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
+    background: #ffffffbf;
+    border: 1px solid #ffffff73;
+    border-radius: .5rem;
+    padding: 0 .25rem;
 }
 
 .program-view .property-program-details .price {
