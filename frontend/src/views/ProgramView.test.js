@@ -40,14 +40,18 @@ afterEach(() => {
     delete HTMLDialogElement.prototype.close;
 });
 
-it('places the title above icon-only options and duration beside the price below', () => {
+it('shows option names without pass counts between the program heading and price', () => {
     const block = wrapper.get('.property-program-details');
     expect(block.get('.header h2').text()).toBe('Стандарт');
     expect(block.get('.header .program-card-description').text()).toBe('Базовая мойка для ежедневной чистоты');
     expect(block.find('.header .label').exists()).toBe(false);
-    expect(block.get('.program-card-options').text()).toBe('');
-    expect(block.findAll('.program-option')).toHaveLength(2);
-    expect(block.findAll('.program-option.--included')).toHaveLength(1);
+    const options = block.findAll('.program-option');
+    expect(options.map(option => option.get('.program-option-label').text())).toEqual(['Пена', 'Воск']);
+    expect(options.map(option => option.attributes('aria-label'))).toEqual([
+        'Пена: входит в программу',
+        'Воск: не входит в программу',
+    ]);
+    expect(options.map(option => option.find('.program-option-check').exists())).toEqual([true, false]);
     expect(block.get('.footer .duration').text()).toContain('5 мин');
     expect(block.get('.footer .price').text()).toContain('300');
 });
@@ -85,6 +89,7 @@ it('opens descriptions only from help and closes the shared modal', async () => 
     expect(wrapper.get('dialog').attributes('open')).toBeUndefined();
     await wrapper.get('.program-card-help').trigger('click');
     expect(wrapper.get('dialog').attributes('open')).toBeDefined();
+    expect(wrapper.get('dialog .program-option-explanation strong').text()).toMatch(/^Пена \(2\sпрохода\)$/);
     expect(wrapper.get('dialog').text()).toContain('Удаляет загрязнения');
     expect(wrapper.findAll('dialog .program-option-icon')).toHaveLength(2);
     expect(wrapper.findAll('dialog .program-option-explanation')).toHaveLength(2);

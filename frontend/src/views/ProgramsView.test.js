@@ -9,7 +9,7 @@ let wrapper;
 let propertyStore;
 let router;
 const cards = () => wrapper.findAll('.program-card');
-const labels = card => card.findAll('.program-option').map(option => option.attributes('aria-label').split(':')[0]);
+const labels = card => card.findAll('.program-option-label').map(label => label.text());
 
 beforeEach(async () => {
     // jsdom does not implement native dialog methods.
@@ -81,10 +81,10 @@ describe('program comparison cards', () => {
 
     it('shows included options first in each card and preserves the catalog order within groups', () => {
         expect(labels(cards()[0])).toEqual(['Вода', 'Пена', 'Воск']);
-        expect(labels(cards()[1]).map(label => label.split(' (')[0])).toEqual(['Вода', 'Воск', 'Пена']);
+        expect(labels(cards()[1])).toEqual(['Вода', 'Воск', 'Пена']);
         expect(cards()[0].findAll('.program-option.--included').map(el => el.attributes('aria-label').split(':')[0])).toEqual(['Вода', 'Пена']);
         expect(cards()[1].findAll('.program-option').map(el => el.classes().includes('--included'))).toEqual([true, true, false]);
-        expect(cards()[1].findAll('.program-option')[1].attributes('aria-label')).toContain('2');
+        expect(cards()[1].findAll('.program-option')[1].attributes('aria-label')).toBe('Воск: входит в программу');
         expect(cards()[1].findAll('.program-option')[2].attributes('aria-label')).toContain('не входит');
         expect(cards()[0].find('.program-option-icon svg').exists()).toBe(true);
     });
@@ -121,8 +121,8 @@ describe('program comparison cards', () => {
         expect(cards()[0].findAll('.program-option')).not.toHaveLength(0);
     });
 
-    it('shows all option descriptions from the help button without navigating', async () => {
-        expect(wrapper.find('.program-option-label').exists()).toBe(false);
+    it('shows pass counts only in the help dialog without navigating', async () => {
+        expect(cards()[1].text()).not.toContain('проход');
         const help = cards()[1].get('.program-card-help');
         await help.trigger('click');
         const descriptions = wrapper.get('.program-option-descriptions');

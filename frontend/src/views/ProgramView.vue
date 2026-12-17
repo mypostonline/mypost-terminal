@@ -7,6 +7,7 @@ import { getNumber, getPrice, wordEndPasses } from "@/functions/helpers.js";
 import CallSupportComponent from "@/components/CallSupportComponent.vue";
 import FixedActions from "@/components/FixedActions.vue";
 import ProgramOptionsDialog from "@/components/ProgramOptionsDialog.vue";
+import ProgramOptionsGrid from "@/components/ProgramOptionsGrid.vue";
 import ProgramPopularBadge from "@/components/ProgramPopularBadge.vue";
 
 const route = useRoute();
@@ -22,7 +23,13 @@ const detailProgram = computed(() => {
         for (const option of item.options || []) {
             const key = optionKey(option);
             const previous = catalog.get(key);
-            catalog.set(key, { ...option, key, image: previous?.image || option.image, description: previous?.description || option.description });
+            catalog.set(key, {
+                ...option,
+                key,
+                name: previous?.name || option.name || 'Опция',
+                image: previous?.image || option.image,
+                description: previous?.description || option.description,
+            });
         }
     }
     const included = new Map((program.value.options || []).map(option => [optionKey(option), option]));
@@ -76,17 +83,7 @@ onBeforeMount(() => {
                     :aria-label="`Описания опций программы ${program.name}`" :aria-expanded="showOptions"
                     aria-haspopup="dialog" aria-controls="program-options-dialog" @click="showOptions = true">?</button>
             </div>
-            <ul v-if="detailProgram.comparisonOptions.length" class="program-card-options" aria-label="Состав программы">
-                <li v-for="option in detailProgram.cardOptions" :key="option.key">
-                    <div class="program-option" :class="{ '--included': option.included }" role="img"
-                        :aria-label="`${option.label}: ${option.included ? 'входит в программу' : 'не входит в программу'}`">
-                        <span class="program-option-icon" aria-hidden="true">
-                            <img v-if="option.image" :src="option.image" alt="">
-                            <svg v-else class="__svg"><use xlink:href="#receipt" /></svg>
-                        </span>
-                    </div>
-                </li>
-            </ul>
+            <ProgramOptionsGrid :options="detailProgram.cardOptions" />
             <div class="footer">
                 <div v-if="program.duration != null" class="duration">
                     <svg class="__svg program-detail-icon" aria-hidden="true"><use xlink:href="#clock" /></svg>
@@ -97,8 +94,8 @@ onBeforeMount(() => {
         </div>
         <ProgramOptionsDialog :program="showOptions ? detailProgram : null" @close="showOptions = false" />
 
-            <template v-if="hasAdditionalServices">
-            <h2 class="font-semibold text-(--primary-color) mb-2 mt-6">Выбор дополнительных программ</h2>
+        <template v-if="hasAdditionalServices">
+            <h2 class="font-semibold text-(--primary-color) mb-2 mt-3">Выбор дополнительных программ</h2>
             <div class="property-addons addons">
                 <button
                     v-for="addon in property.addons"
@@ -162,6 +159,10 @@ onBeforeMount(() => {
     height: 1.5em;
 }
 
+.program-view {
+    padding: 0.5rem;
+}
+
 .program-view,
 .program-view .name,
 .program-view .addon,
@@ -188,6 +189,7 @@ onBeforeMount(() => {
 
 .program-view .property-addons .addon {
     --gradient-opacity: 0.4;
+    padding-block: 0.4rem;
     outline: 2px solid var(--primary-color);
     outline-offset: -2px;
 }
@@ -196,7 +198,7 @@ onBeforeMount(() => {
     align-items: flex-start;
     flex-wrap: nowrap;
     border: 0;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.5rem;
 }
 
 .program-view .property-program-details h2 {

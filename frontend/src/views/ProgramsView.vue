@@ -6,6 +6,7 @@ import { getPrice, wordEndPasses } from "@/functions/helpers.js";
 import CallSupportComponent from "@/components/CallSupportComponent.vue";
 import FixedActions from "@/components/FixedActions.vue";
 import ProgramOptionsDialog from "@/components/ProgramOptionsDialog.vue";
+import ProgramOptionsGrid from "@/components/ProgramOptionsGrid.vue";
 import ProgramPopularBadge from "@/components/ProgramPopularBadge.vue";
 
 const propertyStore = usePropertyStore();
@@ -107,24 +108,7 @@ const selectedProgram = computed(() => programCards.value.find(program => progra
                     </div>
                     <p v-if="program.description" class="program-card-description">{{ program.description }}</p>
                 </div>
-                <div v-if="program.comparisonOptions.length" class="program-card-option-block">
-                    <ul class="program-card-options" aria-label="Состав программы">
-                        <li v-for="option in program.cardOptions" :key="option.key">
-                            <div
-                                class="program-option"
-                                :class="{ '--included': option.included }"
-                                role="img"
-                                :aria-label="`${option.label}: ${option.included ? 'входит в программу' : 'не входит в программу'}`"
-                            >
-                                <span class="program-option-icon" aria-hidden="true">
-                                    <img v-if="option.image" :src="option.image" alt="">
-                                    <svg v-else class="__svg"><use xlink:href="#receipt" /></svg>
-                                </span>
-                                <span v-if="option.included" class="program-option-check" aria-hidden="true">✓</span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+                <ProgramOptionsGrid class="program-card-option-block" :options="program.cardOptions" />
                 <div class="program-card-footer">
                     <span v-if="program.duration != null" class="program-card-duration">
                         <svg class="__svg" aria-hidden="true"><use xlink:href="#clock" /></svg>
@@ -163,18 +147,22 @@ const selectedProgram = computed(() => programCards.value.find(program => progra
     overflow-wrap: anywhere;
 }
 
+.programs-view {
+    padding: 0.5rem;
+}
+
 .program-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 1fr;
-    gap: 0.85rem;
+    gap: 0.6rem;
 }
 
 .program-card {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
-    padding: 0.85rem;
+    gap: 0.55rem;
+    padding: 0.65rem;
     text-decoration: none;
     outline: 2px solid var(--primary-color);
     outline-offset: -2px;
@@ -203,7 +191,7 @@ const selectedProgram = computed(() => programCards.value.find(program => progra
     isolation: isolate;
     pointer-events: none;
     flex: 1;
-    min-height: 5rem;
+    min-height: 4rem;
 }
 
 .program-card-help::before {
@@ -213,6 +201,8 @@ const selectedProgram = computed(() => programCards.value.find(program => progra
 }
 
 .program-card-option-block {
+    position: relative;
+    z-index: 2;
     pointer-events: none;
 }
 

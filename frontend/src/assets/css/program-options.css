@@ -36,24 +36,6 @@
     color: #000000;
 }
 
-.program-card-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.3rem;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-}
-
-.program-card-option-block {
-    position: relative;
-    z-index: 2;
-}
-
-.program-card-options > li {
-    min-width: 0;
-}
-
 .program-option-descriptions {
     display: grid;
     gap: 0.5rem;
@@ -194,12 +176,4 @@
 .program-option.--included img {
     filter: brightness(0) invert(1);
     opacity: 1;
-}
-
-.program-option-check {
-    position: absolute;
-    top: 0.08rem;
-    right: 0.12rem;
-    font-size: 0.32rem;
-    line-height: 1;
 }
